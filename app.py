@@ -3453,19 +3453,49 @@ if st.session_state.get("analysis_completed", False):
                 )
 
     if result_analysis_type == ANALYSIS_TRANSFER_CASE:
-        order_results_tab, order_map_tab, raw_tab = st.tabs(
+        (
+            order_63_tab,
+            order_85_05_tab,
+            order_126_tab,
+            order_170_10_tab,
+            order_map_tab,
+            raw_tab,
+        ) = st.tabs(
             [
-                "Gear Mesh Order Results",
+                "63 Order",
+                "85.05 Order",
+                "126 Order",
+                "170.10 Order",
                 "Order Map / Waterfall",
                 "Raw Results",
             ]
         )
 
-        with order_results_tab:
-            for order_value in [63.0, 85.05, 126.0, 170.10]:
+        transfer_case_order_tabs = [
+            (
+                63.0,
+                order_63_tab,
+            ),
+            (
+                85.05,
+                order_85_05_tab,
+            ),
+            (
+                126.0,
+                order_126_tab,
+            ),
+            (
+                170.10,
+                order_170_10_tab,
+            ),
+        ]
+
+        for order_value, order_tab in transfer_case_order_tabs:
+            with order_tab:
                 if (
                     order_value in result_definitions
                     and order_value in result_tables
+                    and order_value in result_curves
                 ):
                     with st.container(border=True):
                         display_order_result(
@@ -3477,6 +3507,10 @@ if st.session_state.get("analysis_completed", False):
                             result_analysis_type,
                             result_configuration,
                         )
+                else:
+                    st.info(
+                        f"{order_value:.2f} order result is not available."
+                    )
     else:
         order_10_tab, order_20_tab, order_map_tab, raw_tab = st.tabs(
             [
